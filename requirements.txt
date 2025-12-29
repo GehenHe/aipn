@@ -1,0 +1,11 @@
+torch
+torchvision
+pandas
+numpy
+scipy
+matplotlib
+opencv-python
+pingouin
+seaborn
+pyyaml
+

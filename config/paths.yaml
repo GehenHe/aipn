@@ -1,0 +1,33 @@
+# 路径配置文件
+# 支持环境变量替换，使用 ${ENV_VAR} 格式
+# 例如: ${HOME}/data 会被替换为实际的家目录路径
+
+# 数据路径
+data:
+  base: "${AIPN_DATA_DIR:-./data}"  # 默认使用 ./data，可通过环境变量 AIPN_DATA_DIR 覆盖
+  conditions: "${AIPN_DATA_DIR:-./data}/conds_version_0"
+  topo_pairs: "${AIPN_DATA_DIR:-./data}/topo_pairs"
+  topo_pairs_37: "${AIPN_DATA_DIR:-./data}/topo_pairs_37"
+  topo_pairs_42: "${AIPN_DATA_DIR:-./data}/topo_pairs_42"
+  topo_lines: "${AIPN_DATA_DIR:-./data}/topo_lines_dif_pos"
+  exp_f50_rep10: "${AIPN_DATA_DIR:-./data}/exp_f50_rep10"
+  
+# 模型路径
+models:
+  base: "${AIPN_MODEL_DIR:-./models}"  # 默认使用 ./models
+  feature_models: "${AIPN_MODEL_DIR:-./models}/feature_models"
+  pretrained: "${AIPN_MODEL_DIR:-./models}/pretrained"
+  
+# 输出路径
+output:
+  base: "${AIPN_OUTPUT_DIR:-./output}"  # 默认使用 ./output
+  resp_output: "${AIPN_OUTPUT_DIR:-./output}/resp_output"
+  run_cifar: "${AIPN_OUTPUT_DIR:-./output}/run_cifar"
+  figures: "${AIPN_OUTPUT_DIR:-./output}/figures"
+  results: "${AIPN_OUTPUT_DIR:-./output}/results"
+
+# 实验特定路径（可在运行时覆盖）
+experiments:
+  default_init: "${AIPN_OUTPUT_DIR:-./output}/run_cifar/feature_models/default_init_V{version:02d}"
+  resp_output: "${AIPN_OUTPUT_DIR:-./output}/run_cifar/resp_output"
+

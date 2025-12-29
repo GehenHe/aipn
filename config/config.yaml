@@ -1,0 +1,51 @@
+# AIPN 主配置文件
+
+# 模型配置
+model:
+  num_classes: 10
+  default_layer: 12  # 默认提取特征的层
+  
+# 训练配置
+training:
+  batch_size: 40
+  workers: 16
+  learning_rate: 0.01
+  lr_update_step: 5
+  lr_decay: 0.2
+  epochs: 40
+  init_epoch: 30
+  tr_batch_size: 8192
+  te_batch_size: 8192
+  
+# 比较器配置
+comparator:
+  use_img_num: 50
+  first_hidden_num: 64
+  second_hidden_num: 16
+  drop_out_rate: 0.5
+  
+# 分析配置
+analysis:
+  p_value_for_anova: 0.01
+  repeat_seed: 3
+  ratio: 1.0  # 数据采样比例
+  
+# 实验配置
+experiment:
+  re_run: false  # 是否重新运行已存在的实验
+  auto_continue: true
+  auto_pre_trained: true
+  use_cuda: true
+  
+# 数据配置
+data:
+  groups_cd: ['cd0', 'cd1', 'cd2', 'cd3']
+  groups_tp: ['tp0', 'tp1', 'tp2', 'tp3', 'tp4', 'tp5', 'tp6']
+  groups_tp_line: ['tp0', 'tp1', 'tp2', 'tp3', 'tp4']
+  
+# 可视化配置
+visualization:
+  figure_format: 'png'
+  dpi: 300
+  figure_size: [10, 6]
+
